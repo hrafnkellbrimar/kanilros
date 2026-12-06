@@ -34,4 +34,8 @@ make check
 
 `kanilros/kanilros` on Forgejo is the primary development repository. Forgejo Actions (`.forgejo/workflows/ci.yml` on `bluefin-ruby`) runs `make check` on pull requests and pushes. Merged commits on Forgejo `main` automatically push-mirror (`main`-only) to GitHub (`hrafnkellbrimar/kanilros`), where GitHub Actions builds, validates, and deploys `docs/_site` to GitHub Pages. Dependabot is disabled to keep Forgejo `main` authoritative; weekly `bundle-audit` vulnerability checks still run via GitHub Actions.
 
+Open issues and pull requests in Forgejo. Issues are disabled on the GitHub publishing mirror.
+
+The push mirror uses a fine-grained GitHub personal access token owned by a maintainer. Record its expiration date (YYYY-MM-DD) in [Forgejo issue #3](https://bluefin.taile9b9b7.ts.net:8444/kanilros/kanilros/issues/3). After rotating the token, update the recorded date and confirm that Forgejo and GitHub report the same `main` commit after the next mirror sync.
+
 See [AGENTS.md](./AGENTS.md), [OPTIMIZATION_GUIDE.md](./OPTIMIZATION_GUIDE.md), and the Forgejo Wiki (`kanilros/kanilros`) for workflow, pipeline, and maintenance details.
