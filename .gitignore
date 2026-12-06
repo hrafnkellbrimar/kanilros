@@ -1,0 +1,13 @@
+# OS & local tooling
+.DS_Store
+.dbxignore
+.env
+.aider*
+
+# Jekyll & Bundler artifacts
+docs/_site/
+docs/.jekyll-cache/
+docs/.sass-cache/
+docs/.jekyll-metadata
+docs/vendor/
+docs/.bundle/
