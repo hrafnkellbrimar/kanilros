@@ -2,7 +2,7 @@
 
 ## Pipeline
 
-`.github/workflows/build-and-deploy.yml` is the single source of truth for validation and deployment. It runs on pull requests, pushes to `main`, manual dispatches, and a weekly schedule.
+`kanilros/kanilros` on Forgejo is the authoritative source repository, with a one-way push mirror (`main`-only) to GitHub (`hrafnkellbrimar/kanilros`). `.github/workflows/build-and-deploy.yml` is the single source of truth for GitHub validation and deployment, running on mirrored pushes to `main`, manual dispatches, and a weekly `bundle-audit` schedule.
 
 Every run:
 
@@ -17,19 +17,15 @@ Only a push to `main` uploads and deploys the Pages artifact. The deploy job rec
 ## Dependency policy
 
 - `Gemfile.lock` makes local and CI builds reproducible.
-- Dependabot proposes weekly Bundler and GitHub Actions updates.
+- Dependabot is disabled so GitHub `main` never diverges from Forgejo's one-way push mirror; the weekly GitHub Actions schedule continues running `bundle-audit` to surface gem advisories.
 - Runtime gems use compatible-version constraints; the lockfile records exact versions.
-- GitHub Actions are pinned to full commit SHAs, with major-version comments so
-  Dependabot can still surface updates without introducing mutable references.
+- GitHub Actions are pinned to full 40-character commit SHAs, with `# vN` major-version comments enforced by `make check-actions`.
 
 Run `make update` to refresh gems manually, then run `make check` before merging the lockfile change.
 
 ## Hosting and performance
 
-GitHub Pages is the sole deployment target. The repository's Actions workflow
-builds and validates the site, then deploys the generated artifact after a push
-to `main`. Keeping one deployment path avoids configuration drift and makes the
-workflow that CI validates the same workflow that publishes production.
+GitHub Pages (`hrafnkellbrimar/kanilros`) is the sole deployment target, triggered automatically when Forgejo `main` push-mirrors to GitHub. The workflow builds and validates the site, then deploys the generated artifact from `main`. Keeping one deployment path avoids configuration drift and makes the workflow that CI validates the same workflow that publishes production.
 
 Netlify would be worth reconsidering if deploy previews, edge redirects, or
 custom response headers become requirements. Until then, its additional build

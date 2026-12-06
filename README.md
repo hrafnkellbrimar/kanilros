@@ -6,14 +6,14 @@ The source for [kanilros.is](https://kanilros.is), the website of Icelandic unde
 
 - Jekyll 4.4 with local HTML layouts
 - Plain CSS with no client-side JavaScript or external font requests
-- Ruby 4.0.x (4.0.6 or newer) and Bundler
-- GitHub Actions and GitHub Pages
+- Ruby 4.0.x (`4.0.10`) and Bundler
+- Forgejo primary repository (`kanilros/kanilros`) + GitHub Actions & GitHub Pages mirror (`hrafnkellbrimar/kanilros`)
 
 The site lives in `docs/`, matching GitHub Pages conventions. Release metadata and canonical artwork live in `docs/_data/albums.yml`; each album also has an indexable page in `docs/_posts/`.
 
 ## Local development
 
-Install Ruby 4.0.x (4.0.6 or newer) with your preferred version manager, then run:
+Install Ruby 4.0.x (`4.0.10`) with your preferred version manager, then run:
 
 ```bash
 make install
@@ -32,6 +32,6 @@ make check
 
 ## Deployment
 
-Pull requests build and validate the site. A successful push to `main` deploys the generated `docs/_site` directory to GitHub Pages. Dependabot checks Ruby gems and GitHub Actions each week.
+`kanilros/kanilros` on Forgejo is the primary development repository. Merged commits on Forgejo `main` automatically push-mirror (`main`-only) to GitHub (`hrafnkellbrimar/kanilros`), where GitHub Actions builds, validates, and deploys `docs/_site` to GitHub Pages. Dependabot is disabled to keep Forgejo `main` authoritative; weekly `bundle-audit` vulnerability checks still run via GitHub Actions.
 
-See [OPTIMIZATION_GUIDE.md](./OPTIMIZATION_GUIDE.md) for pipeline and maintenance details.
+See [AGENTS.md](./AGENTS.md), [OPTIMIZATION_GUIDE.md](./OPTIMIZATION_GUIDE.md), and the Forgejo Wiki (`kanilros/kanilros`) for workflow, pipeline, and maintenance details.
