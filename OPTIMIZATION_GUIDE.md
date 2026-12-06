@@ -2,7 +2,9 @@
 
 ## Pipeline
 
-`kanilros/kanilros` on Forgejo is the authoritative source repository, with a one-way push mirror (`main`-only) to GitHub (`hrafnkellbrimar/kanilros`). `.github/workflows/build-and-deploy.yml` is the single source of truth for GitHub validation and deployment, running on mirrored pushes to `main`, manual dispatches, and a weekly `bundle-audit` schedule.
+`kanilros/kanilros` on Forgejo is the authoritative source repository, with a one-way push mirror (`main`-only) to GitHub (`hrafnkellbrimar/kanilros`).
+- **Forgejo Actions (`.forgejo/workflows/ci.yml`):** runs `make check` on pull requests and pushes using Bluefin's `bluefin-ruby` runner (`ruby:4.0-bookworm`).
+- **GitHub Actions (`.github/workflows/build-and-deploy.yml`):** runs on mirrored pushes to `main`, manual dispatches, and a weekly `bundle-audit` schedule, deploying `docs/_site` to GitHub Pages.
 
 Every run:
 

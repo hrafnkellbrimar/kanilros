@@ -1,0 +1,26 @@
+name: Validate
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  validate:
+    runs-on: bluefin-ruby
+    timeout-minutes: 15
+    steps:
+      - name: Check out code
+        env:
+          FORGEJO_TOKEN: ${{ github.token }}
+        run: |
+          git init
+          git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
+          auth=$(printf 'x-access-token:%s' "$FORGEJO_TOKEN" | base64 -w0)
+          git -c "http.extraHeader=Authorization: Basic ${auth}" fetch --depth=1 origin "${GITHUB_SHA}"
+          git checkout --detach FETCH_HEAD
+
+      - name: Install Ruby gems
+        run: |
+          cd docs
+          bundle config set --local path vendor/bundle
+          bundle install --jobs 4 --retry 3
+
+      - name: Run site validation checks
+        run: make check
