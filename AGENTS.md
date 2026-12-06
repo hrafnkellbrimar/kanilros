@@ -17,7 +17,8 @@ Merging to Forgejo `main` automatically push-mirrors `main` to GitHub
 - `docs/index.html`, `docs/*.markdown`, `docs/404.html` — top-level pages
 - `docs/_layouts/`, `docs/_includes/`, `docs/assets/main.css` — templates & CSS
 - `docs/scripts/validate-site.rb`, `.github/scripts/check-action-pins*.rb` — validators
-- `.github/workflows/build-and-deploy.yml` — GitHub Actions CI & Pages deploy
+- `.github/workflows/build-and-deploy.yml` — GitHub Actions CI & Pages deploy (on `main` mirror push)
+- `.forgejo/workflows/ci.yml` — Forgejo Actions PR validation (`runs-on: bluefin-ruby`, runs `make check`)
 
 ## Rules
 
@@ -28,7 +29,8 @@ Merging to Forgejo `main` automatically push-mirrors `main` to GitHub
 
 ## Validation
 
-- Run `make check-actions` (and `make check` when Ruby `4.0.10` + Bundler are installed; see issue `#1` for CI strategy).
+- Forgejo Actions runs `make check` automatically on every PR and push via `.forgejo/workflows/ci.yml` (`bluefin-ruby`).
+- Locally, run `make check-actions` (and `make check` when Ruby `4.0.10` + Bundler are installed).
 
 ## Forgejo Agent Authentication
 

@@ -32,6 +32,6 @@ make check
 
 ## Deployment
 
-`kanilros/kanilros` on Forgejo is the primary development repository. Merged commits on Forgejo `main` automatically push-mirror (`main`-only) to GitHub (`hrafnkellbrimar/kanilros`), where GitHub Actions builds, validates, and deploys `docs/_site` to GitHub Pages. Dependabot is disabled to keep Forgejo `main` authoritative; weekly `bundle-audit` vulnerability checks still run via GitHub Actions.
+`kanilros/kanilros` on Forgejo is the primary development repository. Forgejo Actions (`.forgejo/workflows/ci.yml` on `bluefin-ruby`) runs `make check` on pull requests and pushes. Merged commits on Forgejo `main` automatically push-mirror (`main`-only) to GitHub (`hrafnkellbrimar/kanilros`), where GitHub Actions builds, validates, and deploys `docs/_site` to GitHub Pages. Dependabot is disabled to keep Forgejo `main` authoritative; weekly `bundle-audit` vulnerability checks still run via GitHub Actions.
 
 See [AGENTS.md](./AGENTS.md), [OPTIMIZATION_GUIDE.md](./OPTIMIZATION_GUIDE.md), and the Forgejo Wiki (`kanilros/kanilros`) for workflow, pipeline, and maintenance details.
