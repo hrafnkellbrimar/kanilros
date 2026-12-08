@@ -13,6 +13,8 @@ The site lives in `docs/`, matching GitHub Pages conventions. Release metadata a
 
 ## Local development
 
+Use `~/projects/kanilros` as the working checkout on each Mac. Run `git remote get-url origin` there and confirm that it points to the [authoritative Forgejo repository](https://bluefin.taile9b9b7.ts.net:8444/kanilros/kanilros).
+
 Install Ruby 4.0.x (`4.0.10`) with your preferred version manager, then run:
 
 ```bash
