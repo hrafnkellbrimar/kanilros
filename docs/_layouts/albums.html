@@ -3,7 +3,8 @@ layout: page
 ---
 
 <div class="albums">
-  {% for album in site.data.albums.albums %}
+  {% assign albums = site.data.albums.albums | sort: "release_date" | reverse %}
+  {% for album in albums %}
     <article class="release" id="album-{{ album.id | slugify }}">
       <div class="release__identity">
         <a class="release__art" href="{{ album.permalink | relative_url }}" aria-label="Explore {{ album.title | escape }} by Kanilrós">
