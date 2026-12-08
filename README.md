@@ -36,6 +36,8 @@ make check
 
 Open issues and pull requests in Forgejo. Issues are disabled on the GitHub publishing mirror.
 
+In [GitHub Pages settings](https://github.com/hrafnkellbrimar/kanilros/settings/pages), select **GitHub Actions** as the source and set `kanilros.is` as the custom domain. If **Configure Pages** returns 404, confirm both settings, then rerun the workflow triggered by the push to `main`. Scheduled runs skip deployment. After the deploy job succeeds, verify that `https://kanilros.is/` returns HTTP 200.
+
 The push mirror uses a fine-grained GitHub personal access token owned by a maintainer. Record its expiration date (YYYY-MM-DD) in [Forgejo issue #3](https://bluefin.taile9b9b7.ts.net:8444/kanilros/kanilros/issues/3). After rotating the token, update the recorded date and confirm that Forgejo and GitHub report the same `main` commit after the next mirror sync.
 
 See [AGENTS.md](./AGENTS.md), [OPTIMIZATION_GUIDE.md](./OPTIMIZATION_GUIDE.md), and the Forgejo Wiki (`kanilros/kanilros`) for workflow, pipeline, and maintenance details.
